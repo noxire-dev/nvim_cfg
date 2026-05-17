@@ -10,6 +10,7 @@ return {
       { "<leader>t", group = "toggle" },
       { "<leader>g", group = "git" },
       { "<leader>h", group = "hunk", mode = { "n", "v" } },
+      { "<leader>x", group = "trouble / lists" },
       { "g",         group = "goto" },
       { "[",         group = "prev" },
       { "]",         group = "next" },
