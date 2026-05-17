@@ -78,6 +78,23 @@ return {
     },
     config = function()
       local cmp = require("cmp")
+
+      local kind_icons = {
+        Text = "󰉿", Method = "󰊕", Function = "󰊕", Constructor = "",
+        Field = "󰜢", Variable = "󰀫", Class = "󰠱", Interface = "",
+        Module = "", Property = "󰜢", Unit = "󰑭", Value = "󰎠",
+        Enum = "", Keyword = "󰌋", Snippet = "", Color = "󰏘",
+        File = "󰈙", Reference = "󰈇", Folder = "󰉋", EnumMember = "",
+        Constant = "󰏿", Struct = "󰙅", Event = "", Operator = "󰆕",
+        TypeParameter = "",
+      }
+      local source_labels = {
+        nvim_lsp = "lsp",
+        luasnip  = "snip",
+        buffer   = "buf",
+        path     = "path",
+      }
+
       cmp.setup({
         snippet = {
           expand = function(args)
@@ -85,6 +102,31 @@ return {
           end,
         },
         completion = { completeopt = "menu,menuone,noinsert" },
+        performance = {
+          debounce = 0,
+          throttle = 0,
+          fetching_timeout = 200,
+          max_view_entries = 50,
+        },
+        window = {
+          completion = cmp.config.window.bordered({
+            border = "single",
+            winhighlight = "Normal:Pmenu,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
+            scrollbar = false,
+          }),
+          documentation = cmp.config.window.bordered({ border = "single" }),
+        },
+        formatting = {
+          fields = { "kind", "abbr", "menu" },
+          format = function(entry, item)
+            item.kind = string.format("%s ", kind_icons[item.kind] or "")
+            item.menu = string.format(" %s", source_labels[entry.source.name] or entry.source.name)
+            if vim.fn.strdisplaywidth(item.abbr) > 40 then
+              item.abbr = vim.fn.strcharpart(item.abbr, 0, 40) .. "…"
+            end
+            return item
+          end,
+        },
         mapping = cmp.mapping.preset.insert({
           ["<C-Space>"] = cmp.mapping.complete(),
           ["<C-n>"] = cmp.mapping.select_next_item(),
@@ -99,10 +141,10 @@ return {
           end, { "i", "s" }),
         }),
         sources = cmp.config.sources({
-          { name = "nvim_lsp" },
-          { name = "luasnip" },
+          { name = "nvim_lsp", max_item_count = 25 },
+          { name = "luasnip",  max_item_count = 5 },
         }, {
-          { name = "buffer" },
+          { name = "buffer", keyword_length = 4, max_item_count = 10 },
           { name = "path" },
         }),
       })
