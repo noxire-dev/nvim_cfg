@@ -36,6 +36,6 @@ vim.opt.splitbelow = true
 vim.opt.cursorline = true
 vim.opt.showmode = false
 vim.opt.laststatus = 3
-vim.opt.cmdheight = 0
+vim.opt.cmdheight = 1
 vim.opt.fillchars = { eob = " ", vert = "│" }
 vim.opt.shortmess:append("WIcC")
