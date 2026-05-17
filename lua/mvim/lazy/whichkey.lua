@@ -2,8 +2,8 @@ return {
   "folke/which-key.nvim",
   event = "VeryLazy",
   opts = {
-    preset = "modern",
-    delay = 200,
+    preset = "helix",
+    delay = 0,
     spec = {
       { "<leader>p", group = "project / pick" },
       { "<leader>v", group = "vim / lsp" },

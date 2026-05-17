@@ -27,4 +27,15 @@ vim.opt.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
 vim.opt.updatetime = 50
+vim.opt.timeoutlen = 300
 vim.opt.colorcolumn = "100"
+
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+
+vim.opt.cursorline = true
+vim.opt.showmode = false
+vim.opt.laststatus = 3
+vim.opt.cmdheight = 0
+vim.opt.fillchars = { eob = " ", vert = "│" }
+vim.opt.shortmess:append("WIcC")

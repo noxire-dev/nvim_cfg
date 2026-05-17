@@ -13,4 +13,16 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({ { import = "mvim.lazy" } }, {
   change_detection = { notify = false },
+  ui = { border = "single" },
+  performance = {
+    rtp = {
+      disabled_plugins = {
+        "gzip",
+        "tarPlugin",
+        "tohtml",
+        "tutor",
+        "zipPlugin",
+      },
+    },
+  },
 })
