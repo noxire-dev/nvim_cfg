@@ -1,13 +1,37 @@
 return {
   "nvim-telescope/telescope.nvim",
-  dependencies = { "nvim-lua/plenary.nvim" },
+  dependencies = {
+    "nvim-lua/plenary.nvim",
+    { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+  },
   config = function()
+    local telescope = require("telescope")
     local builtin = require("telescope.builtin")
     local themes = require("telescope.themes")
 
-    require("telescope").setup({
-      defaults = themes.get_ivy({}),
+    telescope.setup({
+      defaults = vim.tbl_extend("force", themes.get_ivy({}), {
+        file_ignore_patterns = {
+          "%.git/",
+          "node_modules/",
+          "vendor/",
+          "__pycache__/",
+          "%.venv/",
+          "dist/",
+          "build/",
+        },
+      }),
+      extensions = {
+        fzf = {
+          fuzzy = true,
+          override_generic_sorter = true,
+          override_file_sorter = true,
+          case_mode = "smart_case",
+        },
+      },
     })
+
+    telescope.load_extension("fzf")
 
     vim.keymap.set("n", "<leader>pf", builtin.find_files, { desc = "Find files" })
     vim.keymap.set("n", "<C-p>", builtin.git_files, { desc = "Git files" })

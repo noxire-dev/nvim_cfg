@@ -14,13 +14,11 @@ return {
   },
   {
     "folke/tokyonight.nvim",
-    priority = 1000,
-    lazy = false,
+    lazy = true,
     opts = { style = "moon" },
   },
   {
     "rebelot/kanagawa.nvim",
-    priority = 1000,
-    lazy = false,
+    lazy = true,
   },
 }
