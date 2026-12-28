@@ -1,7 +1,7 @@
 return {
   {
     "neovim/nvim-lspconfig",
-    event = { "BufReadPre", "BufNewFile" },
+    event = "VeryLazy",
     dependencies = {
       { "mason-org/mason.nvim", opts = {} },
       "mason-org/mason-lspconfig.nvim",
@@ -113,16 +113,13 @@ return {
             vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", opts, { desc = desc }))
           end
 
-          map("n", "gd", vim.lsp.buf.definition, "Go to definition")
+          -- Neovim already maps K, [d, ]d, grn rename, gra action, gri implementation, grt type.
+          map("n", "gd", "<cmd>Telescope lsp_definitions<CR>", "Go to definition")
           map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
-          map("n", "gr", vim.lsp.buf.references, "References")
-          map("n", "gi", vim.lsp.buf.implementation, "Implementation")
-          map("n", "K", vim.lsp.buf.hover, "Hover docs")
-          map("n", "<leader>vrn", vim.lsp.buf.rename, "Rename symbol")
-          map({ "n", "v" }, "<leader>vca", vim.lsp.buf.code_action, "Code action")
-          map("n", "<leader>vd", vim.diagnostic.open_float, "Diagnostic float")
-          map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, "Prev diagnostic")
-          map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, "Next diagnostic")
+          map("n", "grr", "<cmd>Telescope lsp_references<CR>", "References")
+          map("n", "<leader>lr", vim.lsp.buf.rename, "Rename")
+          map({ "n", "x" }, "<leader>la", vim.lsp.buf.code_action, "Action")
+          map("n", "<leader>ld", vim.diagnostic.open_float, "Diagnostic on this line")
 
           local client = vim.lsp.get_client_by_id(ev.data.client_id)
           if client and client:supports_method("textDocument/inlayHint") then

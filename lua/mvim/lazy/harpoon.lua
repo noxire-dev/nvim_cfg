@@ -1,19 +1,22 @@
+local keys = {
+  { "<leader>ha", function() require("harpoon"):list():add() end, desc = "Add this file" },
+  {
+    "<leader>hh",
+    function()
+      local harpoon = require("harpoon")
+      harpoon.ui:toggle_quick_menu(harpoon:list())
+    end,
+    desc = "Menu",
+  },
+}
+for i = 1, 4 do
+  keys[#keys + 1] = { "<leader>" .. i, function() require("harpoon"):list():select(i) end, desc = "Harpoon " .. i }
+end
+
 return {
   "ThePrimeagen/harpoon",
   branch = "harpoon2",
   dependencies = { "nvim-lua/plenary.nvim" },
-  keys = function()
-    local harpoon = require("harpoon")
-    return {
-      { "<leader>a", function() harpoon:list():add() end,                            desc = "Harpoon add" },
-      { "<C-e>",     function() harpoon.ui:toggle_quick_menu(harpoon:list()) end,    desc = "Harpoon menu" },
-      { "<leader>1", function() harpoon:list():select(1) end,                        desc = "Harpoon 1" },
-      { "<leader>2", function() harpoon:list():select(2) end,                        desc = "Harpoon 2" },
-      { "<leader>3", function() harpoon:list():select(3) end,                        desc = "Harpoon 3" },
-      { "<leader>4", function() harpoon:list():select(4) end,                        desc = "Harpoon 4" },
-    }
-  end,
-  config = function()
-    require("harpoon"):setup()
-  end,
+  keys = keys,
+  config = function() require("harpoon"):setup() end,
 }

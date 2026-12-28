@@ -2,7 +2,7 @@ return {
   "folke/zen-mode.nvim",
   cmd = "ZenMode",
   keys = {
-    { "<leader>tz", "<cmd>ZenMode<CR>", desc = "Toggle zen mode" },
+    { "<leader>tz", "<cmd>ZenMode<CR>", desc = "Zen mode" },
   },
   opts = {
     window = {

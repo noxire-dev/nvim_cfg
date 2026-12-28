@@ -1,6 +1,6 @@
 return {
   "mbbill/undotree",
   keys = {
-    { "<leader>u", vim.cmd.UndotreeToggle, desc = "Undo tree" },
+    { "<leader>tu", vim.cmd.UndotreeToggle, desc = "Undo tree" },
   },
 }

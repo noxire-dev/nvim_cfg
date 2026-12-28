@@ -4,10 +4,10 @@ return {
   cmd = { "ConformInfo" },
   keys = {
     {
-      "<leader>f",
+      "<leader>lf",
       function() require("conform").format({ async = true, lsp_format = "fallback" }) end,
       mode = { "n", "v" },
-      desc = "Format buffer",
+      desc = "Format",
     },
   },
   opts = {

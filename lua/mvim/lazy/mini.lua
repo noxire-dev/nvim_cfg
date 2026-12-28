@@ -1,4 +1,5 @@
 return {
+  { "echasnovski/mini.statusline", event = "VeryLazy", opts = {} },
   {
     "echasnovski/mini.pairs",
     event = "InsertEnter",
@@ -7,19 +8,19 @@ return {
   {
     "echasnovski/mini.surround",
     keys = {
-      { "sa", desc = "Add surrounding",       mode = { "n", "v" } },
-      { "sd", desc = "Delete surrounding" },
-      { "sr", desc = "Replace surrounding" },
+      { "gsa", desc = "Add surrounding", mode = { "n", "x" } },
+      { "gsd", desc = "Delete surrounding" },
+      { "gsr", desc = "Replace surrounding" },
     },
     opts = {
       mappings = {
-        add            = "sa",
-        delete         = "sd",
-        find           = "sf",
-        find_left      = "sF",
-        highlight      = "sh",
-        replace        = "sr",
-        update_n_lines = "sn",
+        add = "gsa",
+        delete = "gsd",
+        replace = "gsr",
+        find = "",
+        find_left = "",
+        highlight = "",
+        update_n_lines = "",
       },
     },
   },

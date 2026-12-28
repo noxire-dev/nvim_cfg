@@ -1,6 +1,12 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- No plugin here uses these hosts; probing for Python cost 250ms on the first .py file.
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_node_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_perl_provider = 0
+
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
@@ -16,9 +22,15 @@ vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.undodir = vim.fn.stdpath("data") .. "/undodir"
 vim.opt.undofile = true
+vim.opt.confirm = true
 
-vim.opt.hlsearch = false
+-- Copy and paste use the system clipboard. Scheduled because finding the provider is slow.
+vim.schedule(function() vim.opt.clipboard = "unnamedplus" end)
+
+vim.opt.hlsearch = true -- <Esc> clears it
 vim.opt.incsearch = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
 
 vim.opt.termguicolors = true
 
@@ -26,7 +38,7 @@ vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
-vim.opt.updatetime = 50
+vim.opt.updatetime = 200
 vim.opt.timeoutlen = 300
 vim.opt.colorcolumn = "100"
 

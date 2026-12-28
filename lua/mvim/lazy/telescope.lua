@@ -4,9 +4,24 @@ return {
     "nvim-lua/plenary.nvim",
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
   },
+  cmd = "Telescope",
+  keys = {
+    { "<leader><space>", "<cmd>Telescope find_files<CR>", desc = "Files" },
+    { "<leader>/", "<cmd>Telescope current_buffer_fuzzy_find<CR>", desc = "Search in this file" },
+    { "<leader>sf", "<cmd>Telescope find_files<CR>", desc = "Files" },
+    { "<leader>sg", "<cmd>Telescope live_grep<CR>", desc = "Grep project" },
+    { "<leader>sw", "<cmd>Telescope grep_string<CR>", desc = "Word under cursor" },
+    { "<leader>sb", "<cmd>Telescope buffers<CR>", desc = "Buffers" },
+    { "<leader>sr", "<cmd>Telescope oldfiles<CR>", desc = "Recent files" },
+    { "<leader>sl", "<cmd>Telescope resume<CR>", desc = "Last search again" },
+    { "<leader>ss", "<cmd>Telescope lsp_document_symbols<CR>", desc = "Symbols in file" },
+    { "<leader>sd", "<cmd>Telescope diagnostics<CR>", desc = "Diagnostics" },
+    { "<leader>sh", "<cmd>Telescope help_tags<CR>", desc = "Help" },
+    { "<leader>sk", "<cmd>Telescope keymaps<CR>", desc = "Keymaps" },
+    { "<leader>tc", "<cmd>Telescope colorscheme<CR>", desc = "Colorscheme" },
+  },
   config = function()
     local telescope = require("telescope")
-    local builtin = require("telescope.builtin")
     local themes = require("telescope.themes")
 
     telescope.setup({
@@ -32,15 +47,5 @@ return {
     })
 
     telescope.load_extension("fzf")
-
-    vim.keymap.set("n", "<leader>pf", builtin.find_files, { desc = "Find files" })
-    vim.keymap.set("n", "<C-p>", builtin.git_files, { desc = "Git files" })
-    vim.keymap.set("n", "<leader>ps", function()
-      builtin.grep_string({ search = vim.fn.input("Grep > ") })
-    end, { desc = "Grep prompt" })
-    vim.keymap.set("n", "<leader>pg", builtin.live_grep, { desc = "Live grep" })
-    vim.keymap.set("n", "<leader>vh", builtin.help_tags, { desc = "Help tags" })
-    vim.keymap.set("n", "<leader>vb", builtin.buffers, { desc = "Buffers" })
-    vim.keymap.set("n", "<leader>tc", builtin.colorscheme, { desc = "Switch colorscheme" })
   end,
 }
