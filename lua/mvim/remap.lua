@@ -1,15 +1,17 @@
 local map = vim.keymap.set
 
 -- Rule: everything custom lives under <leader>, [ ], g or Ctrl/Alt, named after what it does.
--- Plain Vim keys keep their Vim meaning, except x (throw-away operator) and c (does not touch the clipboard).
+-- Plain Vim keys keep their Vim meaning, except X (throw-away operator), and x and c (do not touch the clipboard).
 
--- Registers: d cuts, as in Vim. x is the same operator but throws the text away
--- (xx line, xiw word, xl one character, X to end of line). c also throws away.
--- So y, d and the clipboard only ever hold text you meant to keep.
-map({ "n", "x" }, "x", '"_d', { desc = "Throw away (xx = line)" })
-map({ "n", "x" }, "X", '"_D', { desc = "Throw away to end of line" })
-map("o", "x", function()
-  -- the second x of xx: after "_d, d means "this line"
+-- Registers: d cuts, as in Vim. x deletes one character right away, as in Vim, but throws it away.
+-- X is d that throws away: XX line, Xiw word, X$ to end of line. On a selection x and X do the same.
+-- c also throws away. So y, d and the clipboard only ever hold text you meant to keep.
+map("n", "x", '"_x', { desc = "Delete character" })
+map("n", "X", '"_d', { desc = "Throw away (XX = line)" })
+map("x", "x", '"_d', { desc = "Throw away" })
+map("x", "X", '"_d', { desc = "Throw away" })
+map("o", "X", function()
+  -- the second X of XX: after "_d, d means "this line"
   return (vim.v.operator == "d" and vim.v.register == "_") and "d" or "<Esc>"
 end, { expr = true, desc = "which_key_ignore" })
 map({ "n", "x" }, "c", '"_c', { desc = "which_key_ignore" })

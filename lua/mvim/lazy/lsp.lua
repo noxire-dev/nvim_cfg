@@ -162,13 +162,6 @@ return {
         Constant = "󰏿", Struct = "󰙅", Event = "", Operator = "󰆕",
         TypeParameter = "",
       }
-      local source_labels = {
-        nvim_lsp = "lsp",
-        luasnip  = "snip",
-        buffer   = "buf",
-        path     = "path",
-      }
-
       cmp.setup({
         snippet = {
           expand = function(args)
@@ -182,19 +175,20 @@ return {
           fetching_timeout = 200,
           max_view_entries = 50,
         },
+        -- A quiet menu: no box, no source names. Docs open only when asked for, with <C-Space>.
+        view = { docs = { auto_open = false } },
         window = {
-          completion = cmp.config.window.bordered({
-            border = "single",
-            winhighlight = "Normal:Pmenu,FloatBorder:PmenuBorder,CursorLine:PmenuSel,Search:None",
+          completion = {
+            border = "none",
+            winhighlight = "Normal:Pmenu,CursorLine:PmenuSel,Search:None",
             scrollbar = false,
-          }),
-          documentation = cmp.config.window.bordered({ border = "single" }),
+          },
+          documentation = { border = "none", winhighlight = "Normal:Pmenu,Search:None" },
         },
         formatting = {
-          fields = { "kind", "abbr", "menu" },
-          format = function(entry, item)
+          fields = { "kind", "abbr" },
+          format = function(_, item)
             item.kind = string.format("%s ", kind_icons[item.kind] or "")
-            item.menu = string.format(" %s", source_labels[entry.source.name] or entry.source.name)
             if vim.fn.strdisplaywidth(item.abbr) > 40 then
               item.abbr = vim.fn.strcharpart(item.abbr, 0, 40) .. "…"
             end
@@ -202,7 +196,15 @@ return {
           end,
         },
         mapping = cmp.mapping.preset.insert({
-          ["<C-Space>"] = cmp.mapping.complete(),
+          ["<C-Space>"] = cmp.mapping(function()
+            if not cmp.visible() then
+              cmp.complete()
+            elseif cmp.visible_docs() then
+              cmp.close_docs()
+            else
+              cmp.open_docs()
+            end
+          end, { "i" }),
           ["<C-n>"] = cmp.mapping.select_next_item(),
           ["<C-p>"] = cmp.mapping.select_prev_item(),
           ["<CR>"] = cmp.mapping.confirm({ select = true }),

@@ -1,7 +1,7 @@
 -- Throw-away code: <leader>n + a language, or just `:setf python` in an unnamed buffer.
--- Language servers need a file name, so the buffer gets one in its own folder under the cache,
+-- Language servers need a file name, so the buffer gets one in its own folder in nvim-data,
 -- and saves itself there. :q never asks, and `:saveas name.py` keeps it for real.
-local root = vim.fn.stdpath("cache") .. "/scratch"
+local root = vim.fn.stdpath("data") .. "/scratch" -- not cache: on Windows that is Temp, which gets cleaned
 
 local langs = {
   { key = "p", ft = "python", ext = "py" },

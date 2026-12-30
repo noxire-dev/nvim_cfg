@@ -34,6 +34,7 @@ vim.opt.smartcase = true
 
 vim.opt.termguicolors = true
 vim.opt.winborder = "single"
+vim.opt.pumheight = 8 -- rows in the completion menu
 -- Cursor takes its colour from the theme (needs a terminal that supports it, Windows Terminal does).
 vim.opt.guicursor = "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor,t:block-blinkon500-blinkoff500-TermCursor"
 

@@ -1,8 +1,5 @@
 -- Midnight Moon Ukiyo, on top of kanagawa-wave. Plain :colorscheme kanagawa stays stock.
--- Every colour is copied from one of two files; do not add others:
---   p (interface): ~/.t3/userdata/themes/kanagawa-ukiyo.json
---   c (code): "Pierre Dark", built into T3 Code. T3 colours code with it whatever the theme file says.
--- The VSCode theme (noxire-dev/midnight-theme) was only the starting point; the T3 look wins.
+-- Every colour comes from ~/.t3/userdata/themes/kanagawa-ukiyo.json, the code colours too; do not add others.
 local p = {
   bg = "#16161d", slab = "#0e0e13", deep = "#0b0b10", overlay = "#14141a", surface = "#1b1b23",
   raised = "#23232e", raised2 = "#2b2b38", border = "#2b2b38", dim = "#54546d",
@@ -11,41 +8,43 @@ local p = {
   lavender = "#9cabca", search = "#2d4f67", term_fg = "#dcd7ba",
   red_bg = "#2a1619", yellow_bg = "#2a2114", green_bg = "#182214", accent_bg = "#192725",
 }
+-- Code, painted with the interface colours. No yellow or red: those mean warning and error.
 local c = {
-  comment = "#737373", string = "#5ecc71", escape = "#61d5c0", regex = "#64d1db", number = "#68cdf2",
-  constant = "#ffd452", keyword = "#ff678d", operator = "#08c0ef", func = "#9d6afb", type = "#d568ea",
-  variable = "#ffa359", builtin = "#ffab16", param = "#a3a3a3", punct = "#636363",
-  tag = "#ff855e", attr = "#60d199", decorator = "#69b1ff", url = "#009fff",
+  keyword = p.accent, operator = p.muted, punct = p.muted, comment = p.comment,
+  func = p.blue, type = "#9ed0c4", string = p.green, escape = p.lavender, regex = p.lavender,
+  number = p.lavender, constant = p.lavender, builtin = p.lavender,
+  variable = p.term_fg, param = p.bold,
+  tag = p.accent, attr = p.lavender, decorator = p.lavender, url = p.blue,
 }
 local function code_highlights()
   local groups = {
-    [c.comment] = "Comment @comment @markup.quote @markup.strikethrough",
-    [c.string] = "String @string @string.documentation @markup.raw",
-    [c.escape] = "SpecialChar @string.escape @string.special",
-    [c.regex] = "@string.regexp",
-    [c.number] = "Number Float Boolean @number @number.float @boolean",
-    [c.constant] = "Constant @constant @constant.builtin @constant.macro @string.special.symbol",
-    [c.keyword] = "Statement Keyword Conditional Repeat Exception PreProc Include StorageClass @keyword @keyword.import"
+    { c.comment, "Comment @comment @markup.quote @markup.strikethrough" },
+    { c.string, "String @string @string.documentation @markup.raw" },
+    { c.escape, "SpecialChar @string.escape @string.special" },
+    { c.regex, "@string.regexp" },
+    { c.number, "Number Float Boolean @number @number.float @boolean" },
+    { c.constant, "Constant @constant @constant.builtin @constant.macro @string.special.symbol" },
+    { c.keyword, "Statement Keyword Conditional Repeat Exception PreProc Include StorageClass @keyword @keyword.import"
       .. " @keyword.return @keyword.exception @keyword.function @keyword.conditional @keyword.repeat"
-      .. " @keyword.directive @keyword.modifier @keyword.type @keyword.coroutine @punctuation.special @markup.italic",
-    [c.operator] = "Operator @operator @keyword.operator",
-    [c.func] = "Function @function @function.call @function.builtin @function.method @function.method.call @markup.link.label",
-    [c.type] = "Type Structure Typedef @type @type.builtin @type.definition @constructor",
-    [c.variable] = "Identifier @variable @variable.member @property",
-    [c.builtin] = "Special @variable.builtin @module @module.builtin @label",
-    [c.param] = "@variable.parameter @variable.parameter.builtin",
-    [c.punct] = "Delimiter @punctuation @punctuation.bracket @punctuation.delimiter @tag.delimiter @constructor.lua",
-    [c.tag] = "Tag @tag @tag.builtin @markup.list",
-    [c.attr] = "@tag.attribute",
-    [c.decorator] = "@attribute @attribute.builtin",
-    [c.url] = "@markup.link.url @string.special.url",
+      .. " @keyword.directive @keyword.modifier @keyword.type @keyword.coroutine @punctuation.special @markup.italic" },
+    { c.operator, "Operator @operator @keyword.operator" },
+    { c.func, "Function @function @function.call @function.builtin @function.method @function.method.call @markup.link.label" },
+    { c.type, "Type Structure Typedef @type @type.builtin @type.definition @constructor" },
+    { c.variable, "Identifier @variable @variable.member @property" },
+    { c.builtin, "Special @variable.builtin @module @module.builtin @label" },
+    { c.param, "@variable.parameter @variable.parameter.builtin" },
+    { c.punct, "Delimiter @punctuation @punctuation.bracket @punctuation.delimiter @tag.delimiter @constructor.lua" },
+    { c.tag, "Tag @tag @tag.builtin @markup.list" },
+    { c.attr, "@tag.attribute" },
+    { c.decorator, "@attribute @attribute.builtin" },
+    { c.url, "@markup.link.url @string.special.url" },
   }
   local out = {
     ["@markup.heading"] = { fg = c.tag, bold = true },
-    ["@markup.strong"] = { fg = c.constant, bold = true },
+    ["@markup.strong"] = { fg = p.bold, bold = true },
   }
-  for color, names in pairs(groups) do
-    for name in names:gmatch("%S+") do out[name] = { fg = color, italic = false } end
+  for _, group in ipairs(groups) do
+    for name in group[2]:gmatch("%S+") do out[name] = { fg = group[1], italic = false } end
   end
   return out
 end
@@ -78,8 +77,8 @@ kanagawa.setup({
         vcs = { added = p.green, removed = p.red, changed = p.blue },
         diff = { add = p.green_bg, delete = p.red_bg, change = p.accent_bg, text = p.search },
         term = {
-          p.raised, p.red, p.green, p.yellow, p.blue, c.type, p.accent, p.term_fg,
-          p.comment, p.red, p.green, p.yellow, p.blue, c.type, p.accent, p.bold,
+          p.raised, p.red, p.green, p.yellow, p.blue, p.lavender, p.accent, p.term_fg,
+          p.comment, p.red, p.green, p.yellow, p.blue, p.lavender, p.accent, p.bold,
           c.number, p.red,
         },
       },
@@ -107,7 +106,6 @@ kanagawa.setup({
       Bold = { fg = p.bold, bold = true },
       Italic = { italic = false },
       FloatTitle = { fg = p.accent, bg = p.slab, bold = true },
-      PmenuBorder = { fg = p.border, bg = p.raised },
       StatusLine = { fg = p.muted, bg = p.slab },
       StatusLineNC = { fg = p.comment, bg = p.slab },
       MsgArea = { fg = p.muted },
@@ -121,10 +119,10 @@ kanagawa.setup({
 
       MiniStatuslineModeNormal = { fg = p.deep, bg = p.accent, bold = true },
       MiniStatuslineModeInsert = { fg = p.deep, bg = p.green, bold = true },
-      MiniStatuslineModeVisual = { fg = p.deep, bg = c.func, bold = true },
+      MiniStatuslineModeVisual = { fg = p.deep, bg = p.lavender, bold = true },
       MiniStatuslineModeReplace = { fg = p.deep, bg = p.red, bold = true },
       MiniStatuslineModeCommand = { fg = p.deep, bg = p.blue, bold = true },
-      MiniStatuslineModeOther = { fg = p.deep, bg = p.lavender, bold = true },
+      MiniStatuslineModeOther = { fg = p.deep, bg = p.muted, bold = true },
       MiniStatuslineDevinfo = { fg = p.muted, bg = p.raised },
       MiniStatuslineFileinfo = { fg = p.muted, bg = p.raised },
       MiniStatuslineFilename = { fg = p.muted, bg = p.slab },
@@ -152,7 +150,7 @@ kanagawa.setup({
       CmpItemAbbrMatch = { fg = p.blue, bold = true },
       CmpItemAbbrMatchFuzzy = { fg = p.blue },
       CmpItemAbbrDeprecated = { fg = p.comment, strikethrough = true },
-      CmpItemMenu = { fg = p.comment },
+      CmpItemKind = { fg = p.comment },
 
       GitSignsAdd = { fg = p.green, bg = p.bg },
       GitSignsChange = { fg = p.blue, bg = p.bg },
