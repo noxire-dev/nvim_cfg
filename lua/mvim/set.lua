@@ -48,8 +48,8 @@ vim.opt.splitbelow = true
 vim.opt.cursorline = true
 vim.opt.showmode = false
 vim.opt.laststatus = 3
-vim.opt.cmdheight = 0
--- Neovim 0.12 message UI: with cmdheight=0, messages float bottom-right instead of asking for Enter.
+vim.opt.cmdheight = 1
+-- Neovim 0.12 message UI: messages float bottom-right instead of asking for Enter, so the bottom row stays free for typing.
 require("vim._core.ui2").enable({ msg = { targets = "msg" } })
 vim.opt.fillchars = { eob = " ", vert = "│" }
 vim.opt.shortmess:append("WIcC")
