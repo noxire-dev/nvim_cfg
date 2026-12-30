@@ -7,7 +7,7 @@ return {
   cmd = "Telescope",
   keys = {
     { "<leader><space>", "<cmd>Telescope find_files<CR>", desc = "Files" },
-    { "<leader>/", "<cmd>Telescope current_buffer_fuzzy_find<CR>", desc = "Search in this file" },
+    { "<leader>/", "<cmd>Telescope live_grep<CR>", desc = "Grep project" },
     { "<leader>sf", "<cmd>Telescope find_files<CR>", desc = "Files" },
     { "<leader>sg", "<cmd>Telescope live_grep<CR>", desc = "Grep project" },
     { "<leader>sw", "<cmd>Telescope grep_string<CR>", desc = "Word under cursor" },

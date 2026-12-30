@@ -28,7 +28,6 @@ map("x", "<", "<gv", { desc = "Outdent" })
 map("x", ">", ">gv", { desc = "Indent" })
 map("n", "J", "mzJ`z", { desc = "Join keeping cursor" })
 map("i", "<C-c>", "<Esc>")
-map("n", "Q", "<nop>")
 map({ "n", "i", "x" }, "<C-s>", "<Esc><cmd>w<CR>", { desc = "Save" })
 map("n", "<leader>r", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word under cursor" })
 
