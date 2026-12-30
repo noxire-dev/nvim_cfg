@@ -1,7 +1,8 @@
 -- Midnight Moon Ukiyo, on top of kanagawa-wave. Plain :colorscheme kanagawa stays stock.
 -- Every colour is copied from one of two files; do not add others:
 --   p (interface): ~/.t3/userdata/themes/kanagawa-ukiyo.json
---   c (code): tokenColors in themes/midnight-moon-ukiyo.json, github.com/noxire-dev/midnight-theme
+--   c (code): "Pierre Dark", built into T3 Code. T3 colours code with it whatever the theme file says.
+-- The VSCode theme (noxire-dev/midnight-theme) was only the starting point; the T3 look wins.
 local p = {
   bg = "#16161d", slab = "#0e0e13", deep = "#0b0b10", overlay = "#14141a", surface = "#1b1b23",
   raised = "#23232e", raised2 = "#2b2b38", border = "#2b2b38", dim = "#54546d",
@@ -11,30 +12,37 @@ local p = {
   red_bg = "#2a1619", yellow_bg = "#2a2114", green_bg = "#182214", accent_bg = "#192725",
 }
 local c = {
-  comment = "#727169", string = "#98bb6c", number = "#ff9e3b", variable = "#dcd7ba", keyword = "#957fb8",
-  func = "#7fb4ca", type = "#7aa89f", punct = "#c8c093",
-  param = p.lavender, -- the VSCode theme has #e6c384 here, but yellow is for warnings only
+  comment = "#737373", string = "#5ecc71", escape = "#61d5c0", regex = "#64d1db", number = "#68cdf2",
+  constant = "#ffd452", keyword = "#ff678d", operator = "#08c0ef", func = "#9d6afb", type = "#d568ea",
+  variable = "#ffa359", builtin = "#ffab16", param = "#a3a3a3", punct = "#636363",
+  tag = "#ff855e", attr = "#60d199", decorator = "#69b1ff", url = "#009fff",
 }
 local function code_highlights()
   local groups = {
     [c.comment] = "Comment @comment @markup.quote @markup.strikethrough",
-    [c.string] = "String Character @string @string.documentation @string.regexp @string.special @markup.raw",
-    [c.number] = "Number Float Boolean SpecialChar @number @number.float @boolean @constant.builtin @character @string.escape",
-    [c.keyword] = "Statement Keyword Conditional Repeat Exception PreProc Include Macro StorageClass Operator Tag"
-      .. " @keyword @keyword.import @keyword.return @keyword.exception @keyword.function @keyword.conditional"
-      .. " @keyword.repeat @keyword.directive @keyword.modifier @keyword.type @keyword.coroutine @keyword.operator"
-      .. " @operator @attribute @attribute.builtin @tag @tag.builtin @tag.delimiter @punctuation.special",
-    [c.func] = "Function @function @function.call @function.builtin @function.method @function.method.call @tag.attribute",
-    [c.type] = "Type Structure Typedef @type @type.builtin @type.definition @constructor @module @module.builtin @label @markup.list",
-    [c.variable] = "Identifier Constant Special @variable @variable.builtin @variable.member @property @constant"
-      .. " @constant.macro @string.special.symbol @markup.italic",
+    [c.string] = "String @string @string.documentation @markup.raw",
+    [c.escape] = "SpecialChar @string.escape @string.special",
+    [c.regex] = "@string.regexp",
+    [c.number] = "Number Float Boolean @number @number.float @boolean",
+    [c.constant] = "Constant @constant @constant.builtin @constant.macro @string.special.symbol",
+    [c.keyword] = "Statement Keyword Conditional Repeat Exception PreProc Include StorageClass @keyword @keyword.import"
+      .. " @keyword.return @keyword.exception @keyword.function @keyword.conditional @keyword.repeat"
+      .. " @keyword.directive @keyword.modifier @keyword.type @keyword.coroutine @punctuation.special @markup.italic",
+    [c.operator] = "Operator @operator @keyword.operator",
+    [c.func] = "Function @function @function.call @function.builtin @function.method @function.method.call @markup.link.label",
+    [c.type] = "Type Structure Typedef @type @type.builtin @type.definition @constructor",
+    [c.variable] = "Identifier @variable @variable.member @property",
+    [c.builtin] = "Special @variable.builtin @module @module.builtin @label",
     [c.param] = "@variable.parameter @variable.parameter.builtin",
-    [c.punct] = "Delimiter @punctuation @punctuation.bracket @punctuation.delimiter @constructor.lua",
-    [p.blue] = "@markup.link.url @markup.link.label @string.special.url",
+    [c.punct] = "Delimiter @punctuation @punctuation.bracket @punctuation.delimiter @tag.delimiter @constructor.lua",
+    [c.tag] = "Tag @tag @tag.builtin @markup.list",
+    [c.attr] = "@tag.attribute",
+    [c.decorator] = "@attribute @attribute.builtin",
+    [c.url] = "@markup.link.url @string.special.url",
   }
   local out = {
-    ["@markup.heading"] = { fg = p.accent, bold = true },
-    ["@markup.strong"] = { fg = p.bold, bold = true },
+    ["@markup.heading"] = { fg = c.tag, bold = true },
+    ["@markup.strong"] = { fg = c.constant, bold = true },
   }
   for color, names in pairs(groups) do
     for name in names:gmatch("%S+") do out[name] = { fg = color, italic = false } end
@@ -61,17 +69,17 @@ kanagawa.setup({
           float = { fg = p.fg, bg = p.slab, fg_border = p.border, bg_border = p.slab },
         },
         syn = {
-          string = c.string, variable = c.variable, number = c.number, constant = c.variable, identifier = c.variable,
-          parameter = c.param, fun = c.func, statement = c.keyword, keyword = c.keyword, operator = c.keyword,
-          preproc = c.keyword, type = c.type, regex = c.string, deprecated = c.comment, comment = c.comment,
-          punct = c.punct, special1 = c.func, special2 = c.keyword, special3 = c.keyword,
+          string = c.string, variable = c.variable, number = c.number, constant = c.constant, identifier = c.variable,
+          parameter = c.param, fun = c.func, statement = c.keyword, keyword = c.keyword, operator = c.operator,
+          preproc = c.keyword, type = c.type, regex = c.regex, deprecated = c.comment, comment = c.comment,
+          punct = c.punct, special1 = c.builtin, special2 = c.keyword, special3 = c.keyword,
         },
         diag = { error = p.red, warning = p.yellow, ok = p.green, info = p.blue, hint = p.accent },
         vcs = { added = p.green, removed = p.red, changed = p.blue },
         diff = { add = p.green_bg, delete = p.red_bg, change = p.accent_bg, text = p.search },
         term = {
-          p.raised, p.red, p.green, p.yellow, p.blue, c.keyword, p.accent, p.term_fg,
-          p.comment, p.red, p.green, p.yellow, c.func, c.keyword, p.accent, p.bold,
+          p.raised, p.red, p.green, p.yellow, p.blue, c.type, p.accent, p.term_fg,
+          p.comment, p.red, p.green, p.yellow, p.blue, c.type, p.accent, p.bold,
           c.number, p.red,
         },
       },
@@ -113,10 +121,10 @@ kanagawa.setup({
 
       MiniStatuslineModeNormal = { fg = p.deep, bg = p.accent, bold = true },
       MiniStatuslineModeInsert = { fg = p.deep, bg = p.green, bold = true },
-      MiniStatuslineModeVisual = { fg = p.deep, bg = c.keyword, bold = true },
+      MiniStatuslineModeVisual = { fg = p.deep, bg = c.func, bold = true },
       MiniStatuslineModeReplace = { fg = p.deep, bg = p.red, bold = true },
       MiniStatuslineModeCommand = { fg = p.deep, bg = p.blue, bold = true },
-      MiniStatuslineModeOther = { fg = p.deep, bg = c.func, bold = true },
+      MiniStatuslineModeOther = { fg = p.deep, bg = p.lavender, bold = true },
       MiniStatuslineDevinfo = { fg = p.muted, bg = p.raised },
       MiniStatuslineFileinfo = { fg = p.muted, bg = p.raised },
       MiniStatuslineFilename = { fg = p.muted, bg = p.slab },
