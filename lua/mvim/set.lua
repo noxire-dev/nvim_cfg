@@ -33,6 +33,9 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
 vim.opt.termguicolors = true
+vim.opt.winborder = "single"
+-- Cursor takes its colour from the theme (needs a terminal that supports it, Windows Terminal does).
+vim.opt.guicursor = "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor,t:block-blinkon500-blinkoff500-TermCursor"
 
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"

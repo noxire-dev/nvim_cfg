@@ -1,24 +1,23 @@
+-- Active theme: midnight-moon (colors/midnight-moon.lua, built on kanagawa).
+-- Switch with <leader>tc or :colorscheme rose-pine / tokyonight / kanagawa.
 return {
   {
-    "rose-pine/neovim",
-    name = "rose-pine",
+    "rebelot/kanagawa.nvim",
     priority = 1000,
     lazy = false,
     config = function()
-      require("rose-pine").setup({
-        disable_background = false,
-        styles = { italic = false },
-      })
-      vim.cmd.colorscheme("rose-pine")
+      vim.cmd.colorscheme("midnight-moon")
     end,
+  },
+  {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    lazy = true,
+    opts = { disable_background = false, styles = { italic = false } },
   },
   {
     "folke/tokyonight.nvim",
     lazy = true,
     opts = { style = "moon" },
-  },
-  {
-    "rebelot/kanagawa.nvim",
-    lazy = true,
   },
 }

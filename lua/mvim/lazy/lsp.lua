@@ -185,7 +185,7 @@ return {
         window = {
           completion = cmp.config.window.bordered({
             border = "single",
-            winhighlight = "Normal:Pmenu,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
+            winhighlight = "Normal:Pmenu,FloatBorder:PmenuBorder,CursorLine:PmenuSel,Search:None",
             scrollbar = false,
           }),
           documentation = cmp.config.window.bordered({ border = "single" }),
