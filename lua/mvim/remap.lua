@@ -1,22 +1,19 @@
 local map = vim.keymap.set
 
 -- Rule: everything custom lives under <leader>, [ ], g or Ctrl/Alt, named after what it does.
--- Plain Vim keys keep their Vim meaning, except that d/c/x do not overwrite the copied text.
+-- Plain Vim keys keep their Vim meaning, except x (throw-away operator) and c (does not touch the clipboard).
 
--- Registers: y copies (to the system clipboard), d/c/x throw away, yd or visual x cuts.
--- A letter register ("ad) is respected. v:register reads " or + when none is given, so "+d also discards.
-local function discard(op)
-  return function()
-    return vim.v.register:match('^["+*]$') and '"_' .. op or op
-  end
-end
-for _, op in ipairs({ "d", "D", "c", "C", "x" }) do
-  map("n", op, discard(op), { expr = true, desc = "which_key_ignore" })
-end
-for _, op in ipairs({ "d", "D", "c", "C" }) do
-  map("x", op, discard(op), { expr = true, desc = "which_key_ignore" })
-end
-map("n", "yd", "d", { desc = "Cut: yank + delete (ydd line, ydiw word)" })
+-- Registers: d cuts, as in Vim. x is the same operator but throws the text away
+-- (xx line, xiw word, xl one character, X to end of line). c also throws away.
+-- So y, d and the clipboard only ever hold text you meant to keep.
+map({ "n", "x" }, "x", '"_d', { desc = "Throw away (xx = line)" })
+map({ "n", "x" }, "X", '"_D', { desc = "Throw away to end of line" })
+map("o", "x", function()
+  -- the second x of xx: after "_d, d means "this line"
+  return (vim.v.operator == "d" and vim.v.register == "_") and "d" or "<Esc>"
+end, { expr = true, desc = "which_key_ignore" })
+map({ "n", "x" }, "c", '"_c', { desc = "which_key_ignore" })
+map({ "n", "x" }, "C", '"_C', { desc = "which_key_ignore" })
 map("x", "p", "P", { desc = "Paste, keep what you copied" })
 
 -- Editing
