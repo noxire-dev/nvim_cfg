@@ -3,7 +3,7 @@ local map = vim.keymap.set
 -- Rule: everything custom lives under <leader>, [ ], g or Ctrl/Alt, named after what it does.
 -- Plain Vim keys keep their Vim meaning, except that d/c/x do not overwrite the copied text.
 
--- Registers: y copies (to the system clipboard), d/c/x throw away, <leader>d or visual x cuts.
+-- Registers: y copies (to the system clipboard), d/c/x throw away, yd or visual x cuts.
 -- A letter register ("ad) is respected. v:register reads " or + when none is given, so "+d also discards.
 local function discard(op)
   return function()
@@ -16,7 +16,7 @@ end
 for _, op in ipairs({ "d", "D", "c", "C" }) do
   map("x", op, discard(op), { expr = true, desc = "which_key_ignore" })
 end
-map({ "n", "x" }, "<leader>d", "d", { desc = "Cut (dd = line)" })
+map("n", "yd", "d", { desc = "Cut: yank + delete (ydd line, ydiw word)" })
 map("x", "p", "P", { desc = "Paste, keep what you copied" })
 
 -- Editing
