@@ -1,47 +1,40 @@
--- Midnight Moon Ukiyo: kanagawa-wave, darker, matched to the T3 Code theme of the same name.
--- Loaded with :colorscheme midnight-moon. Plain :colorscheme kanagawa stays stock.
+-- Midnight Moon Ukiyo, on top of kanagawa-wave. Plain :colorscheme kanagawa stays stock.
+-- Every colour is copied from one of two files; do not add others:
+--   p (interface): ~/.t3/userdata/themes/kanagawa-ukiyo.json
+--   c (code): tokenColors in themes/midnight-moon-ukiyo.json, github.com/noxire-dev/midnight-theme
 local p = {
-  bg = "#16161d", slab = "#0e0e13", deep = "#0b0b10",
-  raised = "#23232e", raised2 = "#2b2b38", border = "#2b2b38",
+  bg = "#16161d", slab = "#0e0e13", deep = "#0b0b10", overlay = "#14141a", surface = "#1b1b23",
+  raised = "#23232e", raised2 = "#2b2b38", border = "#2b2b38", dim = "#54546d",
   fg = "#e2ddc6", bold = "#f0ebd6", muted = "#a8a28c", comment = "#8a8475",
   accent = "#7aa89f", blue = "#7e9cd8", red = "#ff5d62", yellow = "#e6c384", green = "#98bb6c",
-  violet = "#957fb8", lavender = "#9cabca", sky = "#7fb4ca",
+  lavender = "#9cabca", search = "#2d4f67", term_fg = "#dcd7ba",
+  red_bg = "#2a1619", yellow_bg = "#2a2114", green_bg = "#182214", accent_bg = "#192725",
 }
-
--- Code colours. T3 Code does not take these from the theme: it always uses its built-in "Pierre Dark".
--- Copied from its pierre-dark palette, so the same code looks the same in both.
 local c = {
-  comment = "#737373", string = "#5ecc71", escape = "#61d5c0", regex = "#64d1db", number = "#68cdf2",
-  constant = "#ffd452", keyword = "#ff678d", operator = "#08c0ef", func = "#9d6afb", type = "#d568ea",
-  variable = "#ffa359", builtin = "#ffab16", param = "#a3a3a3", punct = "#636363",
-  tag = "#ff855e", attr = "#60d199", decorator = "#69b1ff", url = "#009fff",
+  comment = "#727169", string = "#98bb6c", number = "#ff9e3b", variable = "#dcd7ba", keyword = "#957fb8",
+  func = "#7fb4ca", type = "#7aa89f", punct = "#c8c093",
+  param = p.lavender, -- the VSCode theme has #e6c384 here, but yellow is for warnings only
 }
 local function code_highlights()
   local groups = {
     [c.comment] = "Comment @comment @markup.quote @markup.strikethrough",
-    [c.string] = "String @string @string.documentation @markup.raw",
-    [c.escape] = "SpecialChar @string.escape @string.special",
-    [c.regex] = "@string.regexp",
-    [c.number] = "Number Float Boolean @number @number.float @boolean",
-    [c.constant] = "Constant @constant @constant.builtin @constant.macro @string.special.symbol",
-    [c.keyword] = "Statement Keyword Conditional Repeat Exception PreProc Include StorageClass @keyword @keyword.import"
-      .. " @keyword.return @keyword.exception @keyword.function @keyword.conditional @keyword.repeat"
-      .. " @keyword.directive @keyword.modifier @keyword.type @keyword.coroutine @punctuation.special @markup.italic",
-    [c.operator] = "Operator @operator @keyword.operator",
-    [c.func] = "Function @function @function.call @function.builtin @function.method @function.method.call @markup.link.label",
-    [c.type] = "Type Structure Typedef @type @type.builtin @type.definition @constructor",
-    [c.variable] = "Identifier @variable @variable.member @property",
-    [c.builtin] = "Special @variable.builtin @module @module.builtin @label",
+    [c.string] = "String Character @string @string.documentation @string.regexp @string.special @markup.raw",
+    [c.number] = "Number Float Boolean SpecialChar @number @number.float @boolean @constant.builtin @character @string.escape",
+    [c.keyword] = "Statement Keyword Conditional Repeat Exception PreProc Include Macro StorageClass Operator Tag"
+      .. " @keyword @keyword.import @keyword.return @keyword.exception @keyword.function @keyword.conditional"
+      .. " @keyword.repeat @keyword.directive @keyword.modifier @keyword.type @keyword.coroutine @keyword.operator"
+      .. " @operator @attribute @attribute.builtin @tag @tag.builtin @tag.delimiter @punctuation.special",
+    [c.func] = "Function @function @function.call @function.builtin @function.method @function.method.call @tag.attribute",
+    [c.type] = "Type Structure Typedef @type @type.builtin @type.definition @constructor @module @module.builtin @label @markup.list",
+    [c.variable] = "Identifier Constant Special @variable @variable.builtin @variable.member @property @constant"
+      .. " @constant.macro @string.special.symbol @markup.italic",
     [c.param] = "@variable.parameter @variable.parameter.builtin",
-    [c.punct] = "Delimiter @punctuation @punctuation.bracket @punctuation.delimiter @tag.delimiter @constructor.lua",
-    [c.tag] = "Tag @tag @tag.builtin @markup.list",
-    [c.attr] = "@tag.attribute",
-    [c.decorator] = "@attribute @attribute.builtin",
-    [c.url] = "@markup.link.url @string.special.url",
+    [c.punct] = "Delimiter @punctuation @punctuation.bracket @punctuation.delimiter @constructor.lua",
+    [p.blue] = "@markup.link.url @markup.link.label @string.special.url",
   }
   local out = {
-    ["@markup.heading"] = { fg = c.tag, bold = true },
-    ["@markup.strong"] = { fg = c.constant, bold = true },
+    ["@markup.heading"] = { fg = p.accent, bold = true },
+    ["@markup.strong"] = { fg = p.bold, bold = true },
   }
   for color, names in pairs(groups) do
     for name in names:gmatch("%S+") do out[name] = { fg = color, italic = false } end
@@ -61,28 +54,39 @@ kanagawa.setup({
         ui = {
           fg = p.fg, fg_dim = p.muted, fg_reverse = p.deep,
           bg_dim = p.slab, bg_gutter = p.bg,
-          bg_m3 = p.deep, bg_m2 = p.slab, bg_m1 = "#121218", bg = p.bg, bg_p1 = p.raised, bg_p2 = p.raised2,
-          special = p.accent, nontext = "#54546d", whitespace = p.border,
-          bg_search = p.blue, bg_visual = p.raised2,
+          bg_m3 = p.deep, bg_m2 = p.slab, bg_m1 = p.overlay, bg = p.bg, bg_p1 = p.raised, bg_p2 = p.raised2,
+          special = p.accent, nontext = p.dim, whitespace = p.border,
+          bg_search = p.search, bg_visual = p.raised2,
           pmenu = { fg = p.fg, fg_sel = "none", bg = p.raised, bg_sel = p.raised2, bg_sbar = p.raised, bg_thumb = p.border },
           float = { fg = p.fg, bg = p.slab, fg_border = p.border, bg_border = p.slab },
         },
-        diag = { error = p.red, warning = p.yellow, ok = p.green },
+        syn = {
+          string = c.string, variable = c.variable, number = c.number, constant = c.variable, identifier = c.variable,
+          parameter = c.param, fun = c.func, statement = c.keyword, keyword = c.keyword, operator = c.keyword,
+          preproc = c.keyword, type = c.type, regex = c.string, deprecated = c.comment, comment = c.comment,
+          punct = c.punct, special1 = c.func, special2 = c.keyword, special3 = c.keyword,
+        },
+        diag = { error = p.red, warning = p.yellow, ok = p.green, info = p.blue, hint = p.accent },
         vcs = { added = p.green, removed = p.red, changed = p.blue },
-        diff = { text = "#2d4f67" },
+        diff = { add = p.green_bg, delete = p.red_bg, change = p.accent_bg, text = p.search },
         term = {
-          p.raised, "#e46876", p.green, p.yellow, p.blue, p.violet, p.accent, p.fg,
-          p.comment, p.red, "#a9c98a", "#f0d49a", p.sky, "#b8a5d9", "#8fc0b5", p.bold,
-          "#ffa066", "#ff7a7e",
+          p.raised, p.red, p.green, p.yellow, p.blue, c.keyword, p.accent, p.term_fg,
+          p.comment, p.red, p.green, p.yellow, c.func, c.keyword, p.accent, p.bold,
+          c.number, p.red,
         },
       },
     },
   },
   overrides = function()
     local slab = { bg = p.slab }
-    return vim.tbl_extend("error", code_highlights(), {
+    -- gitsigns would mix its own darker shades for staged lines
+    local staged = {}
+    for _, kind in ipairs({ "Add", "Change", "Delete", "Changedelete", "Topdelete", "Untracked" }) do
+      for _, part in ipairs({ "", "Nr", "Cul" }) do staged["GitSignsStaged" .. kind .. part] = { fg = p.comment } end
+    end
+    return vim.tbl_extend("error", code_highlights(), staged, {
       Cursor = { fg = p.deep, bg = p.blue },
-      Search = { fg = p.deep, bg = p.blue },
+      Search = { fg = p.fg, bg = p.search },
       IncSearch = { fg = p.deep, bg = p.blue, bold = true },
       CurSearch = { fg = p.deep, bg = p.blue, bold = true },
       CursorLine = { bg = p.raised },
@@ -105,14 +109,14 @@ kanagawa.setup({
       TabLineSel = { fg = p.bold, bg = p.bg, bold = true },
       TabLine = { fg = p.muted, bg = p.slab },
       TabLineFill = slab,
-      NonText = { fg = "#54546d" },
+      NonText = { fg = p.dim },
 
       MiniStatuslineModeNormal = { fg = p.deep, bg = p.accent, bold = true },
       MiniStatuslineModeInsert = { fg = p.deep, bg = p.green, bold = true },
-      MiniStatuslineModeVisual = { fg = p.deep, bg = p.violet, bold = true },
+      MiniStatuslineModeVisual = { fg = p.deep, bg = c.keyword, bold = true },
       MiniStatuslineModeReplace = { fg = p.deep, bg = p.red, bold = true },
       MiniStatuslineModeCommand = { fg = p.deep, bg = p.blue, bold = true },
-      MiniStatuslineModeOther = { fg = p.deep, bg = p.sky, bold = true },
+      MiniStatuslineModeOther = { fg = p.deep, bg = c.func, bold = true },
       MiniStatuslineDevinfo = { fg = p.muted, bg = p.raised },
       MiniStatuslineFileinfo = { fg = p.muted, bg = p.raised },
       MiniStatuslineFilename = { fg = p.muted, bg = p.slab },
@@ -146,23 +150,30 @@ kanagawa.setup({
       GitSignsChange = { fg = p.blue, bg = p.bg },
       GitSignsDelete = { fg = p.red, bg = p.bg },
 
+      Added = { fg = p.green },
+      Changed = { fg = p.blue },
+      Removed = { fg = p.red },
+      OkMsg = { fg = p.green },
+      DiagnosticUnderlineOk = { sp = p.green, underline = true },
+      DiagnosticDeprecated = { sp = p.red, strikethrough = true },
+
       DiagnosticSignError = { fg = p.red, bg = p.bg },
       DiagnosticSignWarn = { fg = p.yellow, bg = p.bg },
-      DiagnosticSignInfo = { fg = "#658594", bg = p.bg },
-      DiagnosticSignHint = { fg = "#6a9589", bg = p.bg },
-      DiagnosticVirtualTextError = { fg = p.red, bg = "#2a1a1f" },
-      DiagnosticVirtualTextWarn = { fg = p.yellow, bg = "#29251c" },
-      DiagnosticVirtualTextInfo = { fg = "#8ba4b0", bg = "#1a2128" },
-      DiagnosticVirtualTextHint = { fg = "#8fc0b5", bg = "#1a2423" },
+      DiagnosticSignInfo = { fg = p.blue, bg = p.bg },
+      DiagnosticSignHint = { fg = p.accent, bg = p.bg },
+      DiagnosticVirtualTextError = { fg = p.red, bg = p.red_bg },
+      DiagnosticVirtualTextWarn = { fg = p.yellow, bg = p.yellow_bg },
+      DiagnosticVirtualTextInfo = { fg = p.blue, bg = p.surface },
+      DiagnosticVirtualTextHint = { fg = p.accent, bg = p.accent_bg },
 
       IblIndent = { fg = p.border },
-      IblScope = { fg = "#54546d" },
+      IblScope = { fg = p.dim },
     })
   end,
 })
 kanagawa.load("wave")
 kanagawa.config = stock
--- Treesitter alone decides code colours, as in T3 Code: language servers would repaint names a moment later.
+-- Treesitter alone decides code colours: language servers would repaint names a moment later.
 for _, name in ipairs(vim.fn.getcompletion("@lsp.", "highlight")) do vim.api.nvim_set_hl(0, name, {}) end
 vim.g.colors_name = "midnight-moon"
 
