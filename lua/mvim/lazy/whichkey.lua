@@ -10,6 +10,7 @@ return {
       { "<leader>g", group = "git" },
       { "<leader>h", group = "harpoon" },
       { "<leader>l", group = "lsp / language", mode = { "n", "x" } },
+      { "<leader>n", group = "new scratch" },
       { "<leader>s", group = "search" },
       { "<leader>t", group = "toggle" },
       { "<leader>x", group = "problems" },

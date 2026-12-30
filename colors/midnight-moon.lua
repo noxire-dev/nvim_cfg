@@ -8,6 +8,47 @@ local p = {
   violet = "#957fb8", lavender = "#9cabca", sky = "#7fb4ca",
 }
 
+-- Code colours. T3 Code does not take these from the theme: it always uses its built-in "Pierre Dark".
+-- Copied from its pierre-dark palette, so the same code looks the same in both.
+local c = {
+  comment = "#737373", string = "#5ecc71", escape = "#61d5c0", regex = "#64d1db", number = "#68cdf2",
+  constant = "#ffd452", keyword = "#ff678d", operator = "#08c0ef", func = "#9d6afb", type = "#d568ea",
+  variable = "#ffa359", builtin = "#ffab16", param = "#a3a3a3", punct = "#636363",
+  tag = "#ff855e", attr = "#60d199", decorator = "#69b1ff", url = "#009fff",
+}
+local function code_highlights()
+  local groups = {
+    [c.comment] = "Comment @comment @markup.quote @markup.strikethrough",
+    [c.string] = "String @string @string.documentation @markup.raw",
+    [c.escape] = "SpecialChar @string.escape @string.special",
+    [c.regex] = "@string.regexp",
+    [c.number] = "Number Float Boolean @number @number.float @boolean",
+    [c.constant] = "Constant @constant @constant.builtin @constant.macro @string.special.symbol",
+    [c.keyword] = "Statement Keyword Conditional Repeat Exception PreProc Include StorageClass @keyword @keyword.import"
+      .. " @keyword.return @keyword.exception @keyword.function @keyword.conditional @keyword.repeat"
+      .. " @keyword.directive @keyword.modifier @keyword.type @keyword.coroutine @punctuation.special @markup.italic",
+    [c.operator] = "Operator @operator @keyword.operator",
+    [c.func] = "Function @function @function.call @function.builtin @function.method @function.method.call @markup.link.label",
+    [c.type] = "Type Structure Typedef @type @type.builtin @type.definition @constructor",
+    [c.variable] = "Identifier @variable @variable.member @property",
+    [c.builtin] = "Special @variable.builtin @module @module.builtin @label",
+    [c.param] = "@variable.parameter @variable.parameter.builtin",
+    [c.punct] = "Delimiter @punctuation @punctuation.bracket @punctuation.delimiter @tag.delimiter @constructor.lua",
+    [c.tag] = "Tag @tag @tag.builtin @markup.list",
+    [c.attr] = "@tag.attribute",
+    [c.decorator] = "@attribute @attribute.builtin",
+    [c.url] = "@markup.link.url @string.special.url",
+  }
+  local out = {
+    ["@markup.heading"] = { fg = c.tag, bold = true },
+    ["@markup.strong"] = { fg = c.constant, bold = true },
+  }
+  for color, names in pairs(groups) do
+    for name in names:gmatch("%S+") do out[name] = { fg = color, italic = false } end
+  end
+  return out
+end
+
 local kanagawa = require("kanagawa")
 local stock = vim.deepcopy(kanagawa.config)
 
@@ -26,8 +67,6 @@ kanagawa.setup({
           pmenu = { fg = p.fg, fg_sel = "none", bg = p.raised, bg_sel = p.raised2, bg_sbar = p.raised, bg_thumb = p.border },
           float = { fg = p.fg, bg = p.slab, fg_border = p.border, bg_border = p.slab },
         },
-        -- Yellow is for warnings only: fields, operators and regexes get other colours.
-        syn = { identifier = p.lavender, operator = p.lavender, regex = p.sky, comment = p.comment, special3 = "#e46876" },
         diag = { error = p.red, warning = p.yellow, ok = p.green },
         vcs = { added = p.green, removed = p.red, changed = p.blue },
         diff = { text = "#2d4f67" },
@@ -41,7 +80,7 @@ kanagawa.setup({
   },
   overrides = function()
     local slab = { bg = p.slab }
-    return {
+    return vim.tbl_extend("error", code_highlights(), {
       Cursor = { fg = p.deep, bg = p.blue },
       Search = { fg = p.deep, bg = p.blue },
       IncSearch = { fg = p.deep, bg = p.blue, bold = true },
@@ -54,20 +93,18 @@ kanagawa.setup({
       ModeMsg = { fg = p.accent, bold = true },
       LspSignatureActiveParameter = { fg = p.blue, bold = true },
       Bold = { fg = p.bold, bold = true },
-      ["@markup.strong"] = { fg = p.bold, bold = true },
-      ["@markup.italic"] = { italic = false },
       Italic = { italic = false },
-      ["@variable.builtin"] = { fg = "#e46876", italic = false },
       FloatTitle = { fg = p.accent, bg = p.slab, bold = true },
       PmenuBorder = { fg = p.border, bg = p.raised },
       StatusLine = { fg = p.muted, bg = p.slab },
       StatusLineNC = { fg = p.comment, bg = p.slab },
       MsgArea = { fg = p.muted },
+      MsgFloat = { fg = p.fg, bg = p.raised },
+      MsgFloatBar = { fg = p.accent, bg = p.raised },
       WinSeparator = { fg = p.border },
       TabLineSel = { fg = p.bold, bg = p.bg, bold = true },
       TabLine = { fg = p.muted, bg = p.slab },
       TabLineFill = slab,
-      Comment = { fg = p.comment },
       NonText = { fg = "#54546d" },
 
       MiniStatuslineModeNormal = { fg = p.deep, bg = p.accent, bold = true },
@@ -120,11 +157,13 @@ kanagawa.setup({
 
       IblIndent = { fg = p.border },
       IblScope = { fg = "#54546d" },
-    }
+    })
   end,
 })
 kanagawa.load("wave")
 kanagawa.config = stock
+-- Treesitter alone decides code colours, as in T3 Code: language servers would repaint names a moment later.
+for _, name in ipairs(vim.fn.getcompletion("@lsp.", "highlight")) do vim.api.nvim_set_hl(0, name, {}) end
 vim.g.colors_name = "midnight-moon"
 
 -- Terminals (the Claude panel included) sit on the slab colour, like a sidebar.

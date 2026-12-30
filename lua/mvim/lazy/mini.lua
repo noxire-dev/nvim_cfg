@@ -13,7 +13,7 @@ return {
             { hl = mode_hl, strings = { mode } },
             { hl = "MiniStatuslineDevinfo", strings = { sl.section_git({ trunc_width = 75 }), sl.section_diagnostics({ trunc_width = 75 }) } },
             "%<",
-            { hl = "MiniStatuslineFilename", strings = { "%f %m" } },
+            { hl = "MiniStatuslineFilename", strings = { vim.b.mvim_scratch and "%t %m" or "%f %m" } },
             "%=",
             { hl = mode_hl, strings = { "%l:%v" } },
           })

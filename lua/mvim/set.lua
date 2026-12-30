@@ -53,6 +53,16 @@ vim.opt.showmode = false
 vim.opt.laststatus = 3
 vim.opt.cmdheight = 1
 -- Neovim 0.12 message UI: messages float bottom-right instead of asking for Enter, so the bottom row stays free for typing.
+-- No box around them: a raised strip with one accent bar on the left.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("mvim_messages", { clear = true }),
+  pattern = "msg",
+  callback = function()
+    local win = vim.api.nvim_get_current_win()
+    vim.wo[win][0].winhighlight = "Normal:MsgFloat,NormalFloat:MsgFloat,FloatBorder:MsgFloatBar,Search:,CurSearch:,IncSearch:"
+    vim.api.nvim_win_set_config(win, { border = { "", "", "", " ", "", "", "", "▎" } })
+  end,
+})
 require("vim._core.ui2").enable({ msg = { targets = "msg" } })
 vim.opt.fillchars = { eob = " ", vert = "│" }
 vim.opt.shortmess:append("WIcC")

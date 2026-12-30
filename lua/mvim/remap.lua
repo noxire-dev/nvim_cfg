@@ -28,6 +28,9 @@ map("i", "<C-c>", "<Esc>")
 map({ "n", "i", "x" }, "<C-s>", "<Esc><cmd>w<CR>", { desc = "Save" })
 map("n", "<leader>r", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word under cursor" })
 
+map("ca", "qw", function() return vim.fn.getcmdtype() == ":" and vim.fn.getcmdline() == "qw" and "wq" or "qw" end,
+  { expr = true, desc = "Typo for :wq" })
+
 -- Moving
 map("n", "<C-d>", "<C-d>zz", { desc = "Half page down" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Half page up" })
