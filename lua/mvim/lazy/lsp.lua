@@ -60,6 +60,9 @@ return {
 
       vim.lsp.config("ts_ls", {
         settings = {
+          -- Type-check plain .js files too (typos like an undefined name show as errors).
+          -- A project's own jsconfig.json / tsconfig.json still wins.
+          implicitProjectConfiguration = { checkJs = true },
           typescript = {
             inlayHints = {
               includeInlayParameterNameHints = "literals",
