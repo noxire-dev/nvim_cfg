@@ -22,7 +22,7 @@ for _, lang in ipairs(langs) do ext_of[lang.ft] = lang.ext end
 
 -- What a language server wants to see next to a lone file.
 local ts = { "tsconfig.json", '{ "compilerOptions": { "target": "esnext", "module": "esnext", "moduleResolution": "bundler",'
-  .. ' "moduleDetection": "force", "jsx": "preserve", "strict": true, "allowJs": true, "noEmit": true } }' }
+  .. ' "moduleDetection": "force", "jsx": "preserve", "strict": true, "allowJs": true, "checkJs": true, "noEmit": true } }' }
 local project = {
   go = { "go.mod", "module scratch" },
   lua = { ".luarc.json", '{ "runtime.version": "LuaJIT" }' }, -- without one, lua_ls reports no errors at all
